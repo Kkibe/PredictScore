@@ -1,0 +1,2078 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PredictScore | Football Predictions</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <!--<i class="fas fa-futbol"></i>
+            <span>PredictScore</span>-->
+            <img src="./logo.png" alt="logo" />
+          </div>
+
+          <!-- Hamburger Menu Button -->
+          <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <!-- Mobile Menu Overlay -->
+          <div class="overlay" id="overlay"></div>
+
+          <!-- Navigation Menu -->
+          <div class="nav-menu" id="navMenu">
+            <ul>
+              <li>
+                <a href="#" class="nav-link active" data-target="matches"
+                  >Matches</a
+                >
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-target="leagues">Leagues</a>
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-target="leaderboard"
+                  >Leaderboard</a
+                >
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-target="statistics"
+                  >Statistics</a
+                >
+              </li>
+              <li><a href="#" class="nav-link" data-target="blog">Blog</a></li>
+              <li>
+                <a href="#" class="nav-link" data-target="login">Login</a>
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-target="register">Register</a>
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-target="dashboard"
+                  >Dashboard</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="user-actions">
+            <a href="#" class="btn btn-outline nav-link" data-target="login"
+              >Login</a
+            >
+            <a href="#" class="btn btn-primary nav-link" data-target="register"
+              >Sign Up</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content -->
+    <main class="container">
+      <section id="matches" class="page-section active">
+        <div class="section-title">
+          <div class="filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Premier League</button>
+            <button class="filter-btn">La Liga</button>
+            <button class="filter-btn">Bundesliga</button>
+            <button class="filter-btn">Serie A</button>
+          </div>
+        </div>
+
+        <!-- Matches Grid -->
+        <div class="matches-grid"></div>
+
+        <!-- Stats Section -->
+        <div class="section-title">
+          <h2>Prediction Statistics</h2>
+        </div>
+
+        <div class="stats-section">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <i
+                class="fas fa-check-circle fa-2x"
+                style="color: var(--success)"
+              ></i>
+              <div class="stat-value">87%</div>
+              <div class="stat-label">Prediction Accuracy</div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-users fa-2x" style="color: var(--primary)"></i>
+              <div class="stat-value">24,589</div>
+              <div class="stat-label">Active Predictors</div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-futbol fa-2x" style="color: var(--warning)"></i>
+              <div class="stat-value">1,248</div>
+              <div class="stat-label">Matches Predicted</div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-trophy fa-2x" style="color: var(--danger)"></i>
+              <div class="stat-value">58</div>
+              <div class="stat-label">Leagues Covered</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Leaderboard Section -->
+      <section id="leaderboard" class="page-section">
+        <div class="section-title">
+          <h2>Global Leaderboard</h2>
+          <div class="time-filters">
+            <div class="time-filter active">All Time</div>
+            <div class="time-filter">This Month</div>
+            <div class="time-filter">This Week</div>
+            <div class="time-filter">Today</div>
+          </div>
+        </div>
+
+        <div class="leaderboard-section">
+          <div class="leaderboard-container"></div>
+        </div>
+      </section>
+
+      <!-- Leagues Section -->
+      <section id="leagues" class="page-section">
+        <div class="section-title">
+          <h2>Football Leagues</h2>
+          <div class="filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Europe</button>
+            <button class="filter-btn">South America</button>
+            <button class="filter-btn">Asia</button>
+          </div>
+        </div>
+
+        <div class="leagues-grid"></div>
+      </section>
+
+      <!-- Statistics Section -->
+      <section id="statistics" class="page-section">
+        <div class="section-title">
+          <h2>Prediction Statistics</h2>
+          <div class="filters">
+            <button class="filter-btn active">All Time</button>
+            <button class="filter-btn">This Season</button>
+            <button class="filter-btn">Last 30 Days</button>
+          </div>
+        </div>
+
+        <div class="stats-charts">
+          <!-- Accuracy Chart -->
+          <div class="chart-card">
+            <h3 class="chart-title">Prediction Accuracy by League</h3>
+            <div class="chart-container">
+              <div class="chart-bar" style="height: 70%">
+                <div class="chart-value">70%</div>
+                <div class="chart-label">Premier</div>
+              </div>
+              <div class="chart-bar" style="height: 85%">
+                <div class="chart-value">85%</div>
+                <div class="chart-label">La Liga</div>
+              </div>
+              <div class="chart-bar" style="height: 65%">
+                <div class="chart-value">65%</div>
+                <div class="chart-label">Bundesliga</div>
+              </div>
+              <div class="chart-bar" style="height: 78%">
+                <div class="chart-value">78%</div>
+                <div class="chart-label">Serie A</div>
+              </div>
+              <div class="chart-bar" style="height: 60%">
+                <div class="chart-value">60%</div>
+                <div class="chart-label">Ligue 1</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Distribution Chart -->
+          <div class="chart-card">
+            <h3 class="chart-title">Prediction Outcome Distribution</h3>
+            <div class="pie-chart">
+              <div class="pie-center">87%</div>
+            </div>
+            <div class="chart-legend">
+              <div class="legend-item">
+                <div class="legend-color color-1"></div>
+                <div>Correct Score</div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color color-2"></div>
+                <div>Correct Outcome</div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color color-3"></div>
+                <div>Partial Correct</div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color color-4"></div>
+                <div>Incorrect</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-section">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <i
+                class="fas fa-chart-line fa-2x"
+                style="color: var(--primary)"
+              ></i>
+              <div class="stat-value">87%</div>
+              <div class="stat-label">Overall Accuracy</div>
+            </div>
+            <div class="stat-card">
+              <i
+                class="fas fa-percentage fa-2x"
+                style="color: var(--success)"
+              ></i>
+              <div class="stat-value">42%</div>
+              <div class="stat-label">Exact Score Predictions</div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-users fa-2x" style="color: var(--warning)"></i>
+              <div class="stat-value">24,589</div>
+              <div class="stat-label">Active Predictors</div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-trophy fa-2x" style="color: var(--danger)"></i>
+              <div class="stat-value">58</div>
+              <div class="stat-label">Leagues Covered</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog Section -->
+      <section id="blog" class="page-section">
+        <div class="section-title">
+          <h2>Football Insights & Analysis</h2>
+          <div class="filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Match Analysis</button>
+            <button class="filter-btn">Team News</button>
+            <button class="filter-btn">Prediction Tips</button>
+          </div>
+        </div>
+
+        <div class="blog-grid"></div>
+      </section>
+
+      <!-- Single Blog Section -->
+      <section id="single-blog" class="page-section">
+        <a href="#" class="back-button" data-target="blog">
+          <i class="fas fa-arrow-left"></i> Back to Blog
+        </a>
+
+        <div class="single-blog">
+          <div class="blog-header-image">
+            <i class="fas fa-newspaper"></i>
+          </div>
+
+          <div class="blog-article">
+            <div class="blog-article-meta">
+              <span><i class="far fa-calendar"></i> Jun 15, 2023</span>
+              <span><i class="far fa-user"></i> Alex Tactics</span>
+              <span><i class="far fa-clock"></i> 8 min read</span>
+            </div>
+
+            <h1 class="blog-article-title">
+              Premier League Title Race: Who Has the Edge?
+            </h1>
+
+            <div class="blog-content">
+              <p>
+                The Premier League title race is heating up as we approach the
+                final stretch of the season. With just a few matches remaining,
+                the competition between the top teams has never been tighter. In
+                this analysis, we'll break down the contenders, their remaining
+                fixtures, and what they need to do to lift the trophy.
+              </p>
+
+              <h2>The Current Standings</h2>
+              <p>As of today, the top of the table looks like this:</p>
+
+              <blockquote>
+                <p>
+                  1. Manchester City - 78 points<br />
+                  2. Arsenal - 77 points<br />
+                  3. Liverpool - 75 points
+                </p>
+              </blockquote>
+
+              <p>
+                With only three points separating the top three, every match is
+                crucial. Manchester City has the advantage of a game in hand,
+                but Arsenal has shown remarkable consistency throughout the
+                season.
+              </p>
+
+              <h2>Remaining Fixtures Analysis</h2>
+              <p>Let's examine each team's remaining fixtures:</p>
+
+              <h3>Manchester City</h3>
+              <p>
+                City faces a mixed bag of opponents in their final matches.
+                Their toughest challenge will be against Arsenal at the
+                Emirates, which could effectively decide the title race.
+                Guardiola's squad has the depth and experience to navigate this
+                run-in, but they've shown vulnerability against
+                counter-attacking teams this season.
+              </p>
+
+              <h3>Arsenal</h3>
+              <p>
+                The Gunners have the most difficult run-in on paper. After
+                facing City, they still have to play Chelsea and Manchester
+                United. However, Arteta's side has been exceptional against top
+                opposition this season, with a league-best record in the "big
+                six" mini-league.
+              </p>
+
+              <h3>Liverpool</h3>
+              <p>
+                Liverpool might have the easiest schedule of the three
+                contenders. Their only remaining match against top-half
+                opposition is Tottenham at home. Klopp will be hoping that City
+                and Arsenal drop points while his team capitalizes on their
+                relatively straightforward fixtures.
+              </p>
+
+              <h2>Key Factors That Could Decide the Title</h2>
+              <p>
+                Several factors will play a crucial role in determining the
+                Premier League champion:
+              </p>
+
+              <ul>
+                <li>
+                  <strong>Squad Depth:</strong> With European competitions still
+                  ongoing, rotation will be key. City has the deepest squad,
+                  while Arsenal has been fortunate with injuries this season.
+                </li>
+                <li>
+                  <strong>Set Pieces:</strong> Arsenal leads the league in
+                  set-piece goals, which could prove decisive in tight matches.
+                </li>
+                <li>
+                  <strong>Experience:</strong> City's players have been in this
+                  position multiple times before, while Arsenal's young squad is
+                  navigating uncharted territory.
+                </li>
+                <li>
+                  <strong>Home Advantage:</strong> Liverpool and Arsenal have
+                  been nearly flawless at home this season.
+                </li>
+              </ul>
+
+              <h2>Prediction</h2>
+              <p>
+                Based on our analysis of remaining fixtures, current form, and
+                historical data, we predict:
+              </p>
+
+              <blockquote>
+                <p>
+                  1. Manchester City - 92 points<br />
+                  2. Arsenal - 89 points<br />
+                  3. Liverpool - 87 points
+                </p>
+              </blockquote>
+
+              <p>
+                City's experience and squad depth should see them through to a
+                fourth consecutive title, but the race will likely go down to
+                the final day. Arsenal will push them all the way, while
+                Liverpool might come up just short despite a strong finish.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Login Section -->
+      <section id="login" class="page-section">
+        <div class="auth-container">
+          <div class="auth-card">
+            <div class="auth-header">
+              <h2>Welcome Back</h2>
+              <p>Sign in to your account</p>
+            </div>
+            <form>
+              <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  class="form-control"
+                  placeholder="Enter your email"
+                />
+              </div>
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <input
+                  type="password"
+                  id="login-password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                />
+              </div>
+              <div class="form-group">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  style="width: 100%"
+                >
+                  Sign In
+                </button>
+              </div>
+              <div class="auth-footer">
+                <p>
+                  Don't have an account?
+                  <a href="#" data-target="register">Sign Up</a>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Register Section -->
+      <section id="register" class="page-section">
+        <div class="auth-container">
+          <div class="auth-card">
+            <div class="auth-header">
+              <h2>Create Account</h2>
+              <p>Join our prediction community</p>
+            </div>
+            <form>
+              <div class="form-group">
+                <label for="register-name">Full Name</label>
+                <input
+                  type="text"
+                  id="register-name"
+                  class="form-control"
+                  placeholder="Enter your full name"
+                />
+              </div>
+              <div class="form-group">
+                <label for="register-email">Email Address</label>
+                <input
+                  type="email"
+                  id="register-email"
+                  class="form-control"
+                  placeholder="Enter your email"
+                />
+              </div>
+              <div class="form-group">
+                <label for="register-password">Password</label>
+                <input
+                  type="password"
+                  id="register-password"
+                  class="form-control"
+                  placeholder="Create a password"
+                />
+              </div>
+              <div class="form-group">
+                <label for="register-confirm">Confirm Password</label>
+                <input
+                  type="password"
+                  id="register-confirm"
+                  class="form-control"
+                  placeholder="Confirm your password"
+                />
+              </div>
+              <div class="form-group">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  style="width: 100%"
+                >
+                  Create Account
+                </button>
+              </div>
+              <div class="auth-footer">
+                <p>
+                  Already have an account?
+                  <a href="#" data-target="login">Sign In</a>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="page-section">
+        <div class="dashboard-grid">
+          <div class="dashboard-sidebar">
+            <ul class="sidebar-menu">
+              <li>
+                <a href="#" class="active" data-dashboard-tab="overview"
+                  ><i class="fas fa-chart-line"></i> Overview</a
+                >
+              </li>
+              <li>
+                <a href="#" data-dashboard-tab="wallet"
+                  ><i class="fas fa-wallet"></i> Wallet</a
+                >
+              </li>
+              <li>
+                <a href="#" data-dashboard-tab="predictions"
+                  ><i class="fas fa-futbol"></i> My Predictions</a
+                >
+              </li>
+              <li>
+                <a href="#" data-dashboard-tab="transactions"
+                  ><i class="fas fa-exchange-alt"></i> Transactions</a
+                >
+              </li>
+              <li>
+                <a href="#" data-dashboard-tab="settings"
+                  ><i class="fas fa-cog"></i> Account Settings</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="dashboard-content">
+            <!-- Dashboard Overview -->
+            <div class="dashboard-tab active" id="overview-tab">
+              <div class="dashboard-header">
+                <h2 class="dashboard-title">Dashboard Overview</h2>
+                <div class="wallet-balance">
+                  <div>Wallet Balance</div>
+                  <div class="wallet-amount">$245.75</div>
+                </div>
+              </div>
+
+              <div class="wallet-card">
+                <div class="wallet-header">
+                  <div class="wallet-title">Available Balance</div>
+                  <div class="wallet-actions">
+                    <button
+                      class="btn btn-success"
+                      data-target="wallet"
+                      data-action="deposit"
+                    >
+                      Deposit
+                    </button>
+                    <button
+                      class="btn btn-outline"
+                      style="
+                        background: rgba(255, 255, 255, 0.15);
+                        color: white;
+                        border-color: white;
+                      "
+                      data-target="wallet"
+                      data-action="withdraw"
+                    >
+                      Withdraw
+                    </button>
+                  </div>
+                </div>
+                <div class="wallet-amount">$245.75</div>
+              </div>
+
+              <div class="stats-cards">
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-percentage"></i>
+                  </div>
+                  <div class="stat-title">Prediction Accuracy</div>
+                  <div class="stat-value">78%</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-trophy"></i>
+                  </div>
+                  <div class="stat-title">Current Rank</div>
+                  <div class="stat-value">#42</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon">
+                    <i class="fas fa-coins"></i>
+                  </div>
+                  <div class="stat-title">Total Earnings</div>
+                  <div class="stat-value">$185</div>
+                </div>
+              </div>
+
+              <div class="recent-predictions">
+                <h3>Recent Predictions</h3>
+                <div class="prediction-item">
+                  <div class="prediction-teams">Arsenal vs Chelsea</div>
+                  <div class="prediction-score">2-1</div>
+                  <div class="prediction-status status-correct">Correct</div>
+                </div>
+                <div class="prediction-item">
+                  <div class="prediction-teams">Barcelona vs Real Madrid</div>
+                  <div class="prediction-score">1-1</div>
+                  <div class="prediction-status status-pending">Pending</div>
+                </div>
+                <div class="prediction-item">
+                  <div class="prediction-teams">Bayern vs Dortmund</div>
+                  <div class="prediction-score">3-0</div>
+                  <div class="prediction-status status-incorrect">
+                    Incorrect
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Wallet Section -->
+            <div class="dashboard-tab" id="wallet-tab">
+              <div class="dashboard-header">
+                <h2 class="dashboard-title">Wallet Management</h2>
+              </div>
+
+              <div class="wallet-card">
+                <div class="wallet-header">
+                  <div class="wallet-title">Available Balance</div>
+                </div>
+                <div class="wallet-amount">$245.75</div>
+              </div>
+
+              <div id="deposit-section">
+                <h3>Deposit Funds</h3>
+                <p>
+                  Add funds to your wallet to participate in prediction
+                  challenges.
+                </p>
+
+                <div class="payment-methods">
+                  <div class="payment-method active">
+                    <div class="payment-icon">
+                      <i class="fab fa-cc-visa"></i>
+                    </div>
+                    <div class="payment-name">Credit/Debit Card</div>
+                  </div>
+                  <div class="payment-method">
+                    <div class="payment-icon">
+                      <i class="fab fa-paypal"></i>
+                    </div>
+                    <div class="payment-name">PayPal</div>
+                  </div>
+                  <div class="payment-method">
+                    <div class="payment-icon">
+                      <i class="fas fa-university"></i>
+                    </div>
+                    <div class="payment-name">Bank Transfer</div>
+                  </div>
+                </div>
+
+                <div class="payment-form">
+                  <div class="form-group">
+                    <label for="deposit-amount">Amount ($)</label>
+                    <input
+                      type="number"
+                      id="deposit-amount"
+                      class="form-control"
+                      placeholder="Enter amount"
+                      min="10"
+                      step="5"
+                    />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="card-number">Card Number</label>
+                      <input
+                        type="text"
+                        id="card-number"
+                        class="form-control"
+                        placeholder="1234 5678 9012 3456"
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="card-cvc">CVC</label>
+                      <input
+                        type="text"
+                        id="card-cvc"
+                        class="form-control"
+                        placeholder="123"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="card-expiry">Expiry Date</label>
+                      <input
+                        type="text"
+                        id="card-expiry"
+                        class="form-control"
+                        placeholder="MM/YY"
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="card-name">Name on Card</label>
+                      <input
+                        type="text"
+                        id="card-name"
+                        class="form-control"
+                        placeholder="John Doe"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <button class="btn btn-primary" style="width: 100%">
+                      Deposit $100
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="withdraw-section" style="display: none">
+                <h3>Withdraw Funds</h3>
+                <p>Transfer funds from your wallet to your bank account.</p>
+
+                <div class="payment-form">
+                  <div class="form-group">
+                    <label for="withdraw-amount">Amount ($)</label>
+                    <input
+                      type="number"
+                      id="withdraw-amount"
+                      class="form-control"
+                      placeholder="Enter amount"
+                      min="10"
+                      step="5"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="bank-name">Bank Name</label>
+                    <input
+                      type="text"
+                      id="bank-name"
+                      class="form-control"
+                      placeholder="Enter bank name"
+                    />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="account-number">Account Number</label>
+                      <input
+                        type="text"
+                        id="account-number"
+                        class="form-control"
+                        placeholder="Enter account number"
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label for="routing-number">Routing Number</label>
+                      <input
+                        type="text"
+                        id="routing-number"
+                        class="form-control"
+                        placeholder="Enter routing number"
+                      />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <button class="btn btn-primary" style="width: 100%">
+                      Withdraw $100
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- My Predictions Section -->
+            <div class="dashboard-tab" id="predictions-tab">
+              <div class="dashboard-header">
+                <h2 class="dashboard-title">My Predictions</h2>
+                <div class="filters">
+                  <button class="filter-btn active">All</button>
+                  <button class="filter-btn">Correct</button>
+                  <button class="filter-btn">Pending</button>
+                  <button class="filter-btn">Incorrect</button>
+                </div>
+              </div>
+
+              <div class="predictions-list"></div>
+
+              <div class="pagination">
+                <button class="btn btn-outline btn-small">Previous</button>
+                <span class="page-info">Page 1 of 3</span>
+                <button class="btn btn-outline btn-small">Next</button>
+              </div>
+            </div>
+
+            <!-- Transactions Section -->
+            <div class="dashboard-tab" id="transactions-tab">
+              <div class="dashboard-header">
+                <h2 class="dashboard-title">Transaction History</h2>
+                <div class="filters">
+                  <button class="filter-btn active">All</button>
+                  <button class="filter-btn">Deposits</button>
+                  <button class="filter-btn">Withdrawals</button>
+                  <button class="filter-btn">Winnings</button>
+                </div>
+              </div>
+
+              <div class="transaction-history"></div>
+            </div>
+
+            <!-- Account Settings Section -->
+            <div class="dashboard-tab" id="settings-tab">
+              <div class="dashboard-header">
+                <h2 class="dashboard-title">Account Settings</h2>
+              </div>
+
+              <div class="settings-form">
+                <form>
+                  <div class="form-group">
+                    <label for="profile-name">Full Name</label>
+                    <input
+                      type="text"
+                      id="profile-name"
+                      class="form-control"
+                      value="John Doe"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="profile-email">Email Address</label>
+                    <input
+                      type="email"
+                      id="profile-email"
+                      class="form-control"
+                      value="john.doe@example.com"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="profile-username">Username</label>
+                    <input
+                      type="text"
+                      id="profile-username"
+                      class="form-control"
+                      value="JohnDoe"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="profile-phone">Phone Number</label>
+                    <input
+                      type="tel"
+                      id="profile-phone"
+                      class="form-control"
+                      placeholder="+1 234 567 8900"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="profile-country">Country</label>
+                    <select id="profile-country" class="form-control">
+                      <option value="US">United States</option>
+                      <option value="UK">United Kingdom</option>
+                      <option value="CA">Canada</option>
+                      <option value="AU">Australia</option>
+                      <option value="DE">Germany</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="profile-timezone">Timezone</label>
+                    <select id="profile-timezone" class="form-control">
+                      <option value="UTC-8">Pacific Time (UTC-8)</option>
+                      <option value="UTC-5">Eastern Time (UTC-5)</option>
+                      <option value="UTC+0">GMT (UTC+0)</option>
+                      <option value="UTC+1">
+                        Central European Time (UTC+1)
+                      </option>
+                    </select>
+                  </div>
+
+                  <h3>Change Password</h3>
+                  <div class="form-group">
+                    <label for="current-password">Current Password</label>
+                    <input
+                      type="password"
+                      id="current-password"
+                      class="form-control"
+                      placeholder="Enter current password"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <input
+                      type="password"
+                      id="new-password"
+                      class="form-control"
+                      placeholder="Enter new password"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="confirm-password">Confirm New Password</label>
+                    <input
+                      type="password"
+                      id="confirm-password"
+                      class="form-control"
+                      placeholder="Confirm new password"
+                    />
+                  </div>
+
+                  <h3>Notification Preferences</h3>
+                  <div class="form-group">
+                    <label>
+                      <input type="checkbox" checked /> Email me when a match
+                      result is announced
+                    </label>
+                  </div>
+                  <div class="form-group">
+                    <label>
+                      <input type="checkbox" checked /> Weekly prediction
+                      summary
+                    </label>
+                  </div>
+                  <div class="form-group">
+                    <label>
+                      <input type="checkbox" /> Promotional offers and updates
+                    </label>
+                  </div>
+                  <div class="form-group">
+                    <label>
+                      <input type="checkbox" checked /> Payment confirmations
+                    </label>
+                  </div>
+
+                  <div class="form-group">
+                    <button type="submit" class="btn btn-primary">
+                      Save Changes
+                    </button>
+                    <button type="button" class="btn btn-outline">
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>About PredictScore</h3>
+            <p style="color: var(--text-light); margin-bottom: 20px">
+              The ultimate platform for football fans to test their prediction
+              skills and compete with others worldwide.
+            </p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li>
+                <a href="#" class="nav-link" data-target="matches">Matches</a>
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-target="leaderboard"
+                  >Leaderboard</a
+                >
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-target="leagues">Leagues</a>
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-target="statistics"
+                  >Statistics</a
+                >
+              </li>
+              <li><a href="#" class="nav-link" data-target="blog">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Leagues</h3>
+            <ul>
+              <li><a href="#">Premier League</a></li>
+              <li><a href="#">La Liga</a></li>
+              <li><a href="#">Bundesliga</a></li>
+              <li><a href="#">Serie A</a></li>
+              <li><a href="#">Ligue 1</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Newsletter</h3>
+            <p style="color: var(--text-light); margin-bottom: 20px">
+              Subscribe to get the latest match updates and prediction tips.
+            </p>
+            <form>
+              <input
+                type="email"
+                placeholder="Your Email"
+                style="
+                  width: 100%;
+                  padding: 12px;
+                  border-radius: 5px;
+                  border: none;
+                  margin-bottom: 10px;
+                "
+              />
+              <button type="submit" class="btn btn-primary" style="width: 100%">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+        <div class="copyright">
+          &copy; 2023 PredictScore. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Initialize the page
+      document.addEventListener('DOMContentLoaded', function () {
+        // ==================== DATA ====================
+
+        // Matches Data
+        const matches = [
+          {
+            id: 1,
+            date: 'Sat, 24 Jun',
+            startTimestamp: '15:00',
+            league: 'Premier League',
+            homeTeam: 'Arsenal',
+            awayTeam: 'Chelsea',
+            homeScore: null,
+            awayScore: null,
+            status: 'not-started',
+          },
+          {
+            id: 2,
+            date: 'Sat, 24 Jun',
+            startTimestamp: '16:00',
+            league: 'Premier League',
+            homeTeam: 'Liverpool',
+            awayTeam: 'Aston Villa',
+            homeScore: null,
+            awayScore: null,
+            status: 'not-started',
+          },
+          {
+            id: 3,
+            date: 'Sat, 24 Jun',
+            startTimestamp: '15:00',
+            league: 'La Liga',
+            homeTeam: 'Barcelona',
+            awayTeam: 'Real Madrid',
+            homeScore: null,
+            awayScore: null,
+            status: 'not-started',
+          },
+          {
+            id: 4,
+            date: 'Sun, 25 Jun',
+            startTimestamp: '17:30',
+            league: 'Bundesliga',
+            homeTeam: 'Bayern Munich',
+            awayTeam: 'Borussia Dortmund',
+            homeScore: null,
+            awayScore: null,
+            status: 'not-started',
+          },
+          {
+            id: 5,
+            date: 'Mon, 26 Jun',
+            startTimestamp: '20:00',
+            league: 'Serie A',
+            homeTeam: 'AC Milan',
+            awayTeam: 'Inter Milan',
+            homeScore: null,
+            awayScore: null,
+            status: 'not-started',
+          },
+          {
+            id: 6,
+            date: 'Tue, 27 Jun',
+            startTimestamp: '19:45',
+            league: 'Ligue 1',
+            homeTeam: 'PSG',
+            awayTeam: 'Marseille',
+            homeScore: null,
+            awayScore: null,
+            status: 'not-started',
+          },
+        ];
+
+        // Leagues Data
+        const leagues = [
+          {
+            id: 1,
+            name: 'Premier League',
+            country: 'England',
+            teams: 20,
+            matches: 38,
+            season: '2023/24',
+            gradient: 'linear-gradient(135deg, #1a2980, #26d0ce)',
+          },
+          {
+            id: 2,
+            name: 'La Liga',
+            country: 'Spain',
+            teams: 20,
+            matches: 38,
+            season: '2023/24',
+            gradient: 'linear-gradient(to right, #d53369, #cbad6d)',
+          },
+          {
+            id: 3,
+            name: 'Bundesliga',
+            country: 'Germany',
+            teams: 18,
+            matches: 34,
+            season: '2023/24',
+            gradient: 'linear-gradient(to right, #1d976c, #93f9b9)',
+          },
+          {
+            id: 4,
+            name: 'Serie A',
+            country: 'Italy',
+            teams: 20,
+            matches: 38,
+            season: '2023/24',
+            gradient: 'linear-gradient(to right, #614385, #516395)',
+          },
+          {
+            id: 5,
+            name: 'Ligue 1',
+            country: 'France',
+            teams: 20,
+            matches: 38,
+            season: '2023/24',
+            gradient: 'linear-gradient(to right, #2193b0, #6dd5ed)',
+          },
+          {
+            id: 6,
+            name: 'Eredivisie',
+            country: 'Netherlands',
+            teams: 18,
+            matches: 34,
+            season: '2023/24',
+            gradient: 'linear-gradient(to right, #f12711, #f5af19)',
+          },
+        ];
+
+        // Leaderboard Data
+        const leaderboardData = [
+          {
+            rank: 1,
+            name: 'FootballExpert99',
+            avatar: 'FE',
+            points: 1245,
+            accuracy: 87,
+            predictions: 112,
+            isTop3: true,
+          },
+          {
+            rank: 2,
+            name: 'TheStrategist',
+            avatar: 'TS',
+            points: 1180,
+            accuracy: 84,
+            predictions: 98,
+            isTop3: true,
+          },
+          {
+            rank: 3,
+            name: 'GoalPredictor',
+            avatar: 'GP',
+            points: 1123,
+            accuracy: 82,
+            predictions: 105,
+            isTop3: true,
+          },
+          {
+            rank: 4,
+            name: 'SoccerMaster',
+            avatar: 'SM',
+            points: 1098,
+            accuracy: 81,
+            predictions: 89,
+            isTop3: false,
+          },
+          {
+            rank: 5,
+            name: 'FootyProphet',
+            avatar: 'FP',
+            points: 1056,
+            accuracy: 79,
+            predictions: 102,
+            isTop3: false,
+          },
+          {
+            rank: 6,
+            name: 'WinningStreak',
+            avatar: 'WS',
+            points: 1012,
+            accuracy: 78,
+            predictions: 95,
+            isTop3: false,
+          },
+          {
+            rank: 7,
+            name: 'PredictionTitan',
+            avatar: 'PT',
+            points: 987,
+            accuracy: 77,
+            predictions: 87,
+            isTop3: false,
+          },
+          {
+            rank: 8,
+            name: 'FootballClairvoyant',
+            avatar: 'FC',
+            points: 956,
+            accuracy: 76,
+            predictions: 84,
+            isTop3: false,
+          },
+          {
+            rank: 9,
+            name: 'ScoreGuru',
+            avatar: 'SG',
+            points: 923,
+            accuracy: 75,
+            predictions: 78,
+            isTop3: false,
+          },
+          {
+            rank: 10,
+            name: 'PerfectPredictor',
+            avatar: 'PP',
+            points: 890,
+            accuracy: 74,
+            predictions: 81,
+            isTop3: false,
+          },
+        ];
+
+        // Blog Data
+        const blogPosts = [
+          {
+            id: 1,
+            title: 'Premier League Title Race: Who Has the Edge?',
+            author: 'Alex Tactics',
+            date: 'Jun 15, 2023',
+            readTime: '8 min read',
+            category: 'Match Analysis',
+            excerpt:
+              'An in-depth analysis of the current title contenders and their remaining fixtures in the most competitive league in the world.',
+            gradient: 'linear-gradient(135deg, #1a2980, #26d0ce)',
+          },
+          {
+            id: 2,
+            title: 'Statistical Analysis: Why Defense Wins Championships',
+            author: 'Stats Guru',
+            date: 'Jun 10, 2023',
+            readTime: '6 min read',
+            category: 'Analysis',
+            excerpt:
+              'Examining the data behind the age-old adage that defense wins championships in modern football.',
+            gradient: 'linear-gradient(to right, #d53369, #cbad6d)',
+          },
+          {
+            id: 3,
+            title: '5 Advanced Techniques for Better Match Predictions',
+            author: 'Prediction Pro',
+            date: 'Jun 5, 2023',
+            readTime: '10 min read',
+            category: 'Tips',
+            excerpt:
+              'Learn professional techniques used by top predictors to increase your accuracy and climb the leaderboard.',
+            gradient: 'linear-gradient(to right, #1d976c, #93f9b9)',
+          },
+          {
+            id: 4,
+            title: 'Transfer Window Analysis: Impact on Title Race',
+            author: 'Transfer Expert',
+            date: 'Jun 1, 2023',
+            readTime: '7 min read',
+            category: 'Transfer News',
+            excerpt:
+              "How the latest transfers could affect the balance of power in Europe's top leagues.",
+            gradient: 'linear-gradient(to right, #614385, #516395)',
+          },
+        ];
+
+        // Transactions Data
+        const transactionsData = [
+          {
+            id: 1,
+            type: 'deposit',
+            amount: 100,
+            date: 'Jun 20, 2023',
+            time: '14:32',
+            status: 'completed',
+            method: 'Credit Card',
+          },
+          {
+            id: 2,
+            type: 'deposit',
+            amount: 50,
+            date: 'Jun 15, 2023',
+            time: '09:15',
+            status: 'completed',
+            method: 'PayPal',
+          },
+          {
+            id: 3,
+            type: 'withdrawal',
+            amount: 75,
+            date: 'Jun 10, 2023',
+            time: '16:45',
+            status: 'pending',
+            method: 'Bank Transfer',
+          },
+          {
+            id: 4,
+            type: 'win',
+            amount: 35.75,
+            date: 'Jun 5, 2023',
+            time: '11:20',
+            status: 'completed',
+            method: 'Prediction Win',
+          },
+          {
+            id: 5,
+            type: 'deposit',
+            amount: 200,
+            date: 'Jun 1, 2023',
+            time: '10:00',
+            status: 'completed',
+            method: 'Credit Card',
+          },
+        ];
+
+        // ==================== MATCHES FUNCTIONS ====================
+
+        function renderMatches(filteredMatches = matches) {
+          const matchesGrid = document.querySelector('.matches-grid');
+          if (!matchesGrid) return;
+          matchesGrid.innerHTML = '';
+          filteredMatches.forEach((match) =>
+            matchesGrid.appendChild(createMatchCard(match))
+          );
+        }
+
+        function createMatchCard(match) {
+          const card = document.createElement('div');
+          card.className = 'match-card';
+          card.dataset.matchId = match.id;
+          card.dataset.league = match.league;
+          card.innerHTML = `
+          <div class="match-header">
+            <div class="league"><i class="fas fa-trophy"></i>${match.league}</div>
+            <div class="match-time"><i class="far fa-clock"></i> ${match.date} • ${match.startTimestamp}</div>
+          </div>
+          <div class="match-content">
+            <div class="teams">
+              <div class="team"><div class="team-logo"><i class="fas fa-shield-alt"></i></div><div class="team-name">${match.homeTeam}</div></div>
+              <!--<div class="vs">VS</div>-->
+              <div class="team"><div class="team-logo"><i class="fas fa-shield-alt"></i></div><div class="team-name">${match.awayTeam}</div></div>
+            </div>
+            <form class="prediction-form" data-match-id="${match.id}">
+              <div class="prediction-inputs">
+                <input type="number" class="score-input home-score" min="0" max="10" placeholder="0" required>
+                <!--<span>-</span>-->
+                <input type="number" class="score-input away-score" min="0" max="10" placeholder="0" required>
+              </div>
+              <button type="submit" class="prediction-btn">Submit Prediction</button>
+            </form>
+          </div>
+        `;
+          const form = card.querySelector('.prediction-form');
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const homeScore = parseInt(form.querySelector('.home-score').value);
+            const awayScore = parseInt(form.querySelector('.away-score').value);
+            if (isNaN(homeScore) || isNaN(awayScore)) {
+              showNotification('Please enter valid scores', 'error');
+              return;
+            }
+            savePrediction(match.id, homeScore, awayScore);
+            showNotification(
+              `Prediction saved: ${match.homeTeam} ${homeScore} - ${awayScore} ${match.awayTeam}`,
+              'success'
+            );
+            form.reset();
+          });
+          return card;
+        }
+
+        function savePrediction(matchId, homeScore, awayScore) {
+          const predictions = JSON.parse(
+            localStorage.getItem('predictions') || '{}'
+          );
+          predictions[matchId] = {
+            homeScore,
+            awayScore,
+            timestamp: new Date().toISOString(),
+            matchId,
+          };
+          localStorage.setItem('predictions', JSON.stringify(predictions));
+
+          const userPredictions = JSON.parse(
+            localStorage.getItem('userPredictions') || '[]'
+          );
+          const match = matches.find((m) => m.id === matchId);
+          if (match) {
+            userPredictions.push({
+              matchId,
+              matchName: `${match.homeTeam} vs ${match.awayTeam}`,
+              league: match.league,
+              date: match.date,
+              time: match.startTimestamp,
+              predictedHomeScore: homeScore,
+              predictedAwayScore: awayScore,
+              status: 'pending',
+              timestamp: new Date().toISOString(),
+            });
+            localStorage.setItem(
+              'userPredictions',
+              JSON.stringify(userPredictions)
+            );
+            loadUserPredictions();
+          }
+        }
+
+        function filterMatchesByLeague(league) {
+          if (league === 'All') renderMatches(matches);
+          else
+            renderMatches(matches.filter((match) => match.league === league));
+        }
+
+        // ==================== LEAGUES FUNCTIONS ====================
+
+        function renderLeagues(filteredLeagues = leagues) {
+          const leaguesGrid = document.querySelector('.leagues-grid');
+          if (!leaguesGrid) return;
+          leaguesGrid.innerHTML = '';
+          filteredLeagues.forEach((league) =>
+            leaguesGrid.appendChild(createLeagueCard(league))
+          );
+        }
+
+        function createLeagueCard(league) {
+          const card = document.createElement('div');
+          card.className = 'league-card';
+          card.innerHTML = `
+          <div class="league-banner" style="background: ${league.gradient}"><i class="fas fa-trophy"></i></div>
+          <div class="league-content">
+            <h3 class="league-title">${league.name}</h3>
+            <div class="league-meta"><span>${league.country}</span><span>${league.teams} Teams</span></div>
+            <p>The top level of the ${league.country} football league system, contested by ${league.teams} clubs.</p>
+            <div class="league-stats">
+              <div class="league-stat"><div class="stat-number">${league.matches}</div><div>Matches</div></div>
+              <div class="league-stat"><div class="stat-number">${league.season}</div><div>Season</div></div>
+            </div>
+          </div>
+        `;
+          return card;
+        }
+
+        function filterLeaguesByRegion(region) {
+          if (region === 'All') renderLeagues(leagues);
+          else {
+            const europeLeagues = [
+              'Premier League',
+              'La Liga',
+              'Bundesliga',
+              'Serie A',
+              'Ligue 1',
+              'Eredivisie',
+            ];
+            const filtered = leagues.filter((league) => {
+              if (region === 'Europe')
+                return europeLeagues.includes(league.name);
+              return league.country === region;
+            });
+            renderLeagues(filtered);
+          }
+        }
+
+        // ==================== LEADERBOARD FUNCTIONS ====================
+
+        function renderLeaderboard(data = leaderboardData) {
+          const container = document.querySelector('.leaderboard-container');
+          if (!container) return;
+          const header = `<div class="leaderboard-header"><div>Rank</div><div>User</div><div>Points</div><div>Accuracy</div><div>Predictions</div></div>`;
+          const rows = data
+            .map(
+              (user) => `
+          <div class="leaderboard-row">
+            <div class="rank ${user.isTop3 ? `rank-${user.rank}` : ''}">${
+                user.rank
+              }</div>
+            <div class="user-info"><div class="user-avatar">${
+              user.avatar
+            }</div><div>${user.name}</div></div>
+            <div class="points">${user.points}</div>
+            <div><div>${
+              user.accuracy
+            }%</div><div class="progress-bar"><div class="progress-fill" style="width: ${
+                user.accuracy
+              }%"></div></div></div>
+            <div>${user.predictions}</div>
+          </div>
+        `
+            )
+            .join('');
+          container.innerHTML = header + rows;
+        }
+
+        function filterLeaderboard(timeframe) {
+          let filtered = [...leaderboardData];
+          if (timeframe === 'This Month')
+            filtered = filtered.map((u) => ({
+              ...u,
+              points: Math.floor(u.points * 0.3),
+            }));
+          else if (timeframe === 'This Week')
+            filtered = filtered.map((u) => ({
+              ...u,
+              points: Math.floor(u.points * 0.1),
+            }));
+          else if (timeframe === 'Today')
+            filtered = filtered.map((u) => ({
+              ...u,
+              points: Math.floor(u.points * 0.02),
+            }));
+          filtered.sort((a, b) => b.points - a.points);
+          filtered.forEach((u, idx) => {
+            u.rank = idx + 1;
+            u.isTop3 = idx < 3;
+          });
+          renderLeaderboard(filtered);
+        }
+
+        // ==================== BLOG FUNCTIONS ====================
+
+        function renderBlogPosts(posts = blogPosts) {
+          const blogGrid = document.querySelector('.blog-grid');
+          if (!blogGrid) return;
+          blogGrid.innerHTML = '';
+          posts.forEach((post) => blogGrid.appendChild(createBlogCard(post)));
+        }
+
+        function createBlogCard(post) {
+          const card = document.createElement('div');
+          card.className = 'blog-card';
+          card.setAttribute('data-blog-id', post.id);
+          card.innerHTML = `
+          <div class="blog-image" style="background: ${post.gradient}"><i class="fas fa-newspaper"></i></div>
+          <div class="blog-content">
+            <div class="blog-meta"><span><i class="far fa-calendar"></i> ${post.date}</span><span><i class="far fa-user"></i> ${post.author}</span></div>
+            <h3 class="blog-title">${post.title}</h3>
+            <p class="blog-excerpt">${post.excerpt}</p>
+            <a href="#" class="btn btn-outline btn-small read-more" data-target="single-blog" data-blog-id="${post.id}">Read More</a>
+          </div>
+        `;
+          const readMoreBtn = card.querySelector('.read-more');
+          readMoreBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showBlogPost(post.id);
+          });
+          return card;
+        }
+
+        function filterBlogPosts(category) {
+          if (category === 'All') renderBlogPosts(blogPosts);
+          else
+            renderBlogPosts(
+              blogPosts.filter((post) => post.category === category)
+            );
+        }
+
+        function showBlogPost(postId) {
+          const post = blogPosts.find((p) => p.id === postId);
+          if (!post) return;
+          document
+            .querySelectorAll('.page-section')
+            .forEach((section) => section.classList.remove('active'));
+          document.getElementById('single-blog').classList.add('active');
+          const singleBlog = document.querySelector('.single-blog');
+          if (singleBlog) {
+            singleBlog.innerHTML = `
+            <div class="blog-header-image" style="background: ${post.gradient}"><i class="fas fa-newspaper"></i></div>
+            <div class="blog-article">
+              <div class="blog-article-meta">
+                <span><i class="far fa-calendar"></i> ${post.date}</span>
+                <span><i class="far fa-user"></i> ${post.author}</span>
+                <span><i class="far fa-clock"></i> ${post.readTime}</span>
+              </div>
+              <h1 class="blog-article-title">${post.title}</h1>
+              <div class="blog-content">
+                <p>${post.excerpt}</p>
+                <p>This is a detailed analysis of ${post.title}. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <h2>Key Insights</h2>
+                <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <blockquote><p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p></blockquote>
+                <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                <h2>Conclusion</h2>
+                <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+              </div>
+            </div>
+          `;
+          }
+          window.scrollTo(0, 0);
+        }
+
+        // ==================== DASHBOARD FUNCTIONS ====================
+
+        function loadUserPredictions() {
+          const predictionsList = document.querySelector('.predictions-list');
+          if (!predictionsList) return;
+          const userPredictions = JSON.parse(
+            localStorage.getItem('userPredictions') || '[]'
+          );
+          if (userPredictions.length === 0) {
+            predictionsList.innerHTML =
+              '<div class="no-predictions">No predictions yet. Start predicting matches!</div>';
+            return;
+          }
+          predictionsList.innerHTML = '';
+          userPredictions
+            .slice()
+            .reverse()
+            .forEach((pred) =>
+              predictionsList.appendChild(createPredictionHistoryItem(pred))
+            );
+        }
+
+        function createPredictionHistoryItem(prediction) {
+          const item = document.createElement('div');
+          item.className = 'prediction-history-item';
+          let statusClass = 'status-pending',
+            statusText = 'Pending';
+          if (prediction.status === 'correct') {
+            statusClass = 'status-correct';
+            statusText = 'Correct';
+          } else if (prediction.status === 'incorrect') {
+            statusClass = 'status-incorrect';
+            statusText = 'Incorrect';
+          }
+          item.innerHTML = `
+          <div class="prediction-history-match">
+            <div class="match-teams">${prediction.matchName}</div>
+            <div class="match-league">${prediction.league}</div>
+            <div class="match-date">${prediction.date} • ${prediction.time}</div>
+          </div>
+          <div class="prediction-history-score">Your Prediction: ${prediction.predictedHomeScore} - ${prediction.predictedAwayScore}</div>
+          <div class="actual-score">Actual: Pending</div>
+          <div class="points-earned">-</div>
+          <div class="prediction-status ${statusClass}">${statusText}</div>
+        `;
+          return item;
+        }
+
+        function filterUserPredictions(filter) {
+          const userPredictions = JSON.parse(
+            localStorage.getItem('userPredictions') || '[]'
+          );
+          let filtered = [];
+          if (filter === 'All') filtered = userPredictions;
+          else if (filter === 'Correct')
+            filtered = userPredictions.filter((p) => p.status === 'correct');
+          else if (filter === 'Pending')
+            filtered = userPredictions.filter((p) => p.status === 'pending');
+          else if (filter === 'Incorrect')
+            filtered = userPredictions.filter((p) => p.status === 'incorrect');
+          const predictionsList = document.querySelector('.predictions-list');
+          if (!predictionsList) return;
+          if (filtered.length === 0) {
+            predictionsList.innerHTML =
+              '<div class="no-predictions">No predictions found</div>';
+            return;
+          }
+          predictionsList.innerHTML = '';
+          filtered
+            .slice()
+            .reverse()
+            .forEach((pred) =>
+              predictionsList.appendChild(createPredictionHistoryItem(pred))
+            );
+        }
+
+        function loadTransactions() {
+          const transactionHistory = document.querySelector(
+            '.transaction-history'
+          );
+          if (!transactionHistory) return;
+          transactionHistory.innerHTML = transactionsData
+            .map(
+              (t) => `
+          <div class="transaction-item">
+            <div class="transaction-details">
+              <div class="transaction-icon ${
+                t.type === 'deposit' || t.type === 'win'
+                  ? 'deposit-icon'
+                  : 'withdraw-icon'
+              }">
+                <i class="fas fa-arrow-${
+                  t.type === 'deposit' || t.type === 'win' ? 'down' : 'up'
+                }"></i>
+              </div>
+              <div class="transaction-info">
+                <h4>${
+                  t.type === 'deposit'
+                    ? 'Deposit Funds'
+                    : t.type === 'withdrawal'
+                    ? 'Withdrawal Request'
+                    : 'Prediction Win'
+                }</h4>
+                <div class="transaction-date">${t.date} • ${t.time}</div>
+                <div class="transaction-id">Transaction ID: TXN${
+                  t.id
+                }${Math.floor(Math.random() * 100000)}</div>
+              </div>
+            </div>
+            <div class="transaction-amount ${
+              t.type === 'deposit' || t.type === 'win'
+                ? 'deposit-amount'
+                : 'withdraw-amount'
+            }">
+              ${
+                t.type === 'deposit' || t.type === 'win' ? '+' : '-'
+              }$${t.amount.toFixed(2)}
+            </div>
+            <div class="transaction-status ${
+              t.status === 'completed' ? 'status-correct' : 'status-pending'
+            }">${t.status === 'completed' ? 'Completed' : 'Pending'}</div>
+          </div>
+        `
+            )
+            .join('');
+        }
+
+        function filterTransactions(filter) {
+          let filtered = [...transactionsData];
+          if (filter === 'Deposits')
+            filtered = transactionsData.filter((t) => t.type === 'deposit');
+          else if (filter === 'Withdrawals')
+            filtered = transactionsData.filter((t) => t.type === 'withdrawal');
+          else if (filter === 'Winnings')
+            filtered = transactionsData.filter((t) => t.type === 'win');
+          const transactionHistory = document.querySelector(
+            '.transaction-history'
+          );
+          if (!transactionHistory) return;
+          transactionHistory.innerHTML = filtered
+            .map(
+              (t) => `
+          <div class="transaction-item">
+            <div class="transaction-details">
+              <div class="transaction-icon ${
+                t.type === 'deposit' || t.type === 'win'
+                  ? 'deposit-icon'
+                  : 'withdraw-icon'
+              }">
+                <i class="fas fa-arrow-${
+                  t.type === 'deposit' || t.type === 'win' ? 'down' : 'up'
+                }"></i>
+              </div>
+              <div class="transaction-info">
+                <h4>${
+                  t.type === 'deposit'
+                    ? 'Deposit Funds'
+                    : t.type === 'withdrawal'
+                    ? 'Withdrawal Request'
+                    : 'Prediction Win'
+                }</h4>
+                <div class="transaction-date">${t.date} • ${t.time}</div>
+              </div>
+            </div>
+            <div class="transaction-amount ${
+              t.type === 'deposit' || t.type === 'win'
+                ? 'deposit-amount'
+                : 'withdraw-amount'
+            }">
+              ${
+                t.type === 'deposit' || t.type === 'win' ? '+' : '-'
+              }$${t.amount.toFixed(2)}
+            </div>
+            <div class="transaction-status ${
+              t.status === 'completed' ? 'status-correct' : 'status-pending'
+            }">${t.status === 'completed' ? 'Completed' : 'Pending'}</div>
+          </div>
+        `
+            )
+            .join('');
+        }
+
+        // ==================== NOTIFICATION FUNCTION ====================
+
+        function showNotification(message, type = 'info') {
+          const existingNotification = document.querySelector('.notification');
+          if (existingNotification) existingNotification.remove();
+          const notification = document.createElement('div');
+          notification.className = `notification notification-${type}`;
+          notification.innerHTML = `<div class="notification-content"><i class="fas ${
+            type === 'success'
+              ? 'fa-check-circle'
+              : type === 'error'
+              ? 'fa-exclamation-circle'
+              : 'fa-info-circle'
+          }"></i><span>${message}</span></div>`;
+          notification.style.cssText =
+            'position: fixed; top: 20px; right: 20px; z-index: 10000; animation: slideIn 0.3s ease;';
+          document.body.appendChild(notification);
+          setTimeout(() => {
+            notification.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+          }, 3000);
+        }
+
+        // ==================== NAVIGATION ====================
+
+        document.getElementById('matches').classList.add('active');
+
+        document.querySelectorAll('.nav-link').forEach((link) => {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            document
+              .querySelectorAll('.nav-link')
+              .forEach((l) => l.classList.remove('active'));
+            this.classList.add('active');
+            document
+              .querySelectorAll('.page-section')
+              .forEach((section) => section.classList.remove('active'));
+            const target = this.getAttribute('data-target');
+            if (target && document.getElementById(target))
+              document.getElementById(target).classList.add('active');
+            window.scrollTo(0, 0);
+          });
+        });
+
+        // ==================== HAMBURGER MENU ====================
+
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const overlay = document.getElementById('overlay');
+        function toggleMenu() {
+          hamburger.classList.toggle('active');
+          navMenu.classList.toggle('active');
+          overlay.classList.toggle('active');
+          document.body.style.overflow = navMenu.classList.contains('active')
+            ? 'hidden'
+            : '';
+        }
+        if (hamburger) hamburger.addEventListener('click', toggleMenu);
+        if (overlay) overlay.addEventListener('click', toggleMenu);
+        document.querySelectorAll('.nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            if (navMenu && navMenu.classList.contains('active')) toggleMenu();
+          });
+        });
+
+        // ==================== BACK BUTTON ====================
+
+        document.querySelectorAll('.back-button').forEach((button) => {
+          button.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = this.getAttribute('data-target');
+            if (target) {
+              document
+                .querySelectorAll('.page-section')
+                .forEach((section) => section.classList.remove('active'));
+              document.getElementById(target).classList.add('active');
+              document.querySelectorAll('.nav-link').forEach((lnk) => {
+                lnk.classList.remove('active');
+                if (lnk.getAttribute('data-target') === target)
+                  lnk.classList.add('active');
+              });
+              window.scrollTo(0, 0);
+            }
+          });
+        });
+
+        // ==================== FILTER BUTTONS ====================
+
+        document.querySelectorAll('#matches .filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document
+              .querySelectorAll('#matches .filter-btn')
+              .forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterMatchesByLeague(btn.textContent);
+          });
+        });
+
+        document.querySelectorAll('#leagues .filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document
+              .querySelectorAll('#leagues .filter-btn')
+              .forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterLeaguesByRegion(btn.textContent);
+          });
+        });
+
+        document.querySelectorAll('.time-filter').forEach((filter) => {
+          filter.addEventListener('click', function () {
+            document
+              .querySelectorAll('.time-filter')
+              .forEach((f) => f.classList.remove('active'));
+            this.classList.add('active');
+            filterLeaderboard(this.textContent);
+          });
+        });
+
+        document.querySelectorAll('#blog .filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document
+              .querySelectorAll('#blog .filter-btn')
+              .forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterBlogPosts(btn.textContent);
+          });
+        });
+
+        document
+          .querySelectorAll('#predictions-tab .filter-btn')
+          .forEach((btn) => {
+            btn.addEventListener('click', () => {
+              document
+                .querySelectorAll('#predictions-tab .filter-btn')
+                .forEach((b) => b.classList.remove('active'));
+              btn.classList.add('active');
+              filterUserPredictions(btn.textContent);
+            });
+          });
+
+        document
+          .querySelectorAll('#transactions-tab .filter-btn')
+          .forEach((btn) => {
+            btn.addEventListener('click', () => {
+              document
+                .querySelectorAll('#transactions-tab .filter-btn')
+                .forEach((b) => b.classList.remove('active'));
+              btn.classList.add('active');
+              filterTransactions(btn.textContent);
+            });
+          });
+
+        // ==================== DASHBOARD TABS ====================
+
+        document.querySelectorAll('.sidebar-menu a').forEach((tab) => {
+          tab.addEventListener('click', function (e) {
+            e.preventDefault();
+            document
+              .querySelectorAll('.sidebar-menu a')
+              .forEach((t) => t.classList.remove('active'));
+            this.classList.add('active');
+            document
+              .querySelectorAll('.dashboard-tab')
+              .forEach((content) => (content.style.display = 'none'));
+            const tabId = this.getAttribute('data-dashboard-tab') + '-tab';
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) targetTab.style.display = 'block';
+          });
+        });
+
+        // ==================== DEPOSIT/WITHDRAW ====================
+
+        document.querySelectorAll('[data-action]').forEach((button) => {
+          button.addEventListener('click', function () {
+            const action = this.getAttribute('data-action');
+            if (action === 'deposit') {
+              document.getElementById('deposit-section').style.display =
+                'block';
+              document.getElementById('withdraw-section').style.display =
+                'none';
+            } else if (action === 'withdraw') {
+              document.getElementById('deposit-section').style.display = 'none';
+              document.getElementById('withdraw-section').style.display =
+                'block';
+            }
+            document
+              .querySelectorAll('.sidebar-menu a')
+              .forEach((t) => t.classList.remove('active'));
+            document
+              .querySelector('[data-dashboard-tab="wallet"]')
+              .classList.add('active');
+            document
+              .querySelectorAll('.dashboard-tab')
+              .forEach((content) => (content.style.display = 'none'));
+            document.getElementById('wallet-tab').style.display = 'block';
+          });
+        });
+
+        // ==================== PAYMENT METHODS ====================
+
+        document.querySelectorAll('.payment-method').forEach((method) => {
+          method.addEventListener('click', function () {
+            document
+              .querySelectorAll('.payment-method')
+              .forEach((m) => m.classList.remove('active'));
+            this.classList.add('active');
+          });
+        });
+
+        const depositInput = document.getElementById('deposit-amount');
+        if (depositInput) {
+          depositInput.addEventListener('input', function () {
+            const amount = this.value ? '$' + this.value : '$100';
+            const depositBtn = document.querySelector('.payment-form .btn');
+            if (depositBtn) depositBtn.textContent = 'Deposit ' + amount;
+          });
+        }
+
+        // ==================== INITIAL RENDERS ====================
+
+        renderMatches();
+        renderLeagues();
+        renderLeaderboard();
+        renderBlogPosts();
+        loadUserPredictions();
+        loadTransactions();
+
+        // ==================== ANIMATION STYLES ====================
+
+        const style = document.createElement('style');
+        style.textContent = `
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+        .notification { background: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); padding: 12px 20px; min-width: 300px; }
+        .notification-success { border-left: 4px solid var(--success); }
+        .notification-error { border-left: 4px solid var(--danger); }
+        .notification-info { border-left: 4px solid var(--primary); }
+        .notification-content { display: flex; align-items: center; gap: 10px; }
+        .notification-success i { color: var(--success); }
+        .notification-error i { color: var(--danger); }
+        .notification-info i { color: var(--primary); }
+        .no-predictions { text-align: center; padding: 40px; color: var(--gray); background: var(--light); border-radius: var(--radius); }
+      `;
+        document.head.appendChild(style);
+      });
+    </script>
+  </body>
+</html>
